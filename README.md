@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# Nurtura - Maternal Healthcare Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI-Powered Maternal Emergency & Hospital Intelligence Platform. Find hospitals, book maternity beds, get emergency support, and access a smart AI chatbot — all in one place.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Hospital Discovery** — Find maternity hospitals near you with filters for budget, facilities, ratings, and emergency readiness
+- **Bed Booking** — Book private or shared maternity rooms with real-time availability
+- **Doctor Selection** — Browse OB-GYNs, check specializations, and select your preferred doctor
+- **Emergency Support** — Quick access to ambulance services and emergency protocols
+- **AI Chatbot** — GPT-4 powered assistant for pregnancy and hospital-related questions
+- **Dashboard** — Manage bookings, track appointments, and access emergency contacts
+- **Secure** — Encrypted medical data and privacy-first design
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, TypeScript 6, Vite 8
+- **Backend:** Node.js, Express, TypeScript
+- **Database:** MongoDB with Mongoose
+- **AI:** OpenAI GPT-4
+- **Maps:** Leaflet
+- **Styling:** Pure CSS with custom properties
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install frontend dependencies
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Install server dependencies
+cd server && npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Set up environment variables
+cp server/.env.example server/.env
+# Add your OpenAI API key and MongoDB URI to server/.env
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Run development servers
+npm run dev        # Frontend (Vite)
+cd server && npm run dev  # Backend (Express)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+---
+
+**Author:** Kanan Sharma
