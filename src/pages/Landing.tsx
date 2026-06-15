@@ -477,7 +477,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>&copy; 2025 Nurtura. All rights reserved.</p>
+            
           </div>
         </div>
       </footer>
