@@ -13,9 +13,9 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
   }
   try {
     const secret = process.env.JWT_SECRET
-if (!secret) {
-  throw new Error('JWT_SECRET environment variable is not set')
-}
+    if (!secret) {
+      throw new Error('JWT_SECRET environment variable is not set')
+    }
     const decoded = jwt.verify(token, secret) as { userId: string }
     req.userId = decoded.userId
     next()
