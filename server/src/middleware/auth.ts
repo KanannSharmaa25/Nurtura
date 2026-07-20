@@ -12,7 +12,10 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
     return
   }
   try {
-    const secret = process.env.JWT_SECRET || 'nurtura_jwt_secret_change_in_production'
+    const secret = process.env.JWT_SECRET
+if (!secret) {
+  throw new Error('JWT_SECRET environment variable is not set')
+}
     const decoded = jwt.verify(token, secret) as { userId: string }
     req.userId = decoded.userId
     next()
